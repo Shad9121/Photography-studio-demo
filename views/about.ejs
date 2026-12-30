@@ -1,0 +1,72 @@
+<%- include("partials/head") %>
+<%- include("partials/nav") %>
+
+<section class="hero hero-short">
+  <div class="hero-media" data-parallax>
+    <%- include("partials/photo", { photo: art.about, eager: true }) %>
+  </div>
+  <div class="hero-copy">
+    <h1 data-lines><span class="line"><span>About <em>the studio</em></span></span></h1>
+  </div>
+</section>
+
+<section class="section story">
+  <div>
+    <h2 data-reveal="text">Our story</h2>
+    <%- include("partials/lockup") %>
+  </div>
+  <div data-reveal="text">
+    <p class="lead">Noor means light. Noir is the dark that gives it shape. Every photograph we make lives somewhere between the two.</p>
+    <p>We believe a photograph should feel like the day it came from. So we watch before we direct, work with the light that is already there and edit with restraint, so that your wedding still looks like your wedding years from now.</p>
+  </div>
+</section>
+
+<section class="section dark">
+  <h2 data-reveal="text">How we work</h2>
+  <dl class="values">
+    <div data-reveal="text">
+      <dt>Light first</dt>
+      <dd>We look for window light, late sun and shadow before we reach for a flash.</dd>
+    </div>
+    <div data-reveal="text">
+      <dt>Real moments</dt>
+      <dd>We direct when it helps and step back when something true is already happening.</dd>
+    </div>
+    <div data-reveal="text">
+      <dt>Careful finishing</dt>
+      <dd>Every delivered photograph is edited by hand, with colour that will still look right years from now.</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="section">
+  <h2 data-reveal="text">Behind the camera</h2>
+  <ul class="team">
+    <% const crew = [
+      ["Photography", "Watching for the glance, the pause and the light that will not come twice."],
+      ["Direction", "Gentle guidance, so you never wonder what to do with your hands."],
+      ["Editing and albums", "Each frame finished by hand, and albums that unfold like a film."]
+    ]; %>
+    <% art.team.forEach((photo, index) => { %>
+      <li>
+        <figure class="frame" data-reveal="image">
+          <%- include("partials/photo", { photo }) %>
+        </figure>
+        <h3><%= crew[index][0] %></h3>
+        <p><%= crew[index][1] %></p>
+      </li>
+    <% }) %>
+  </ul>
+</section>
+
+<section class="section beige">
+  <h2 data-reveal="text">How a booking goes</h2>
+  <ol class="steps">
+    <li data-reveal="text"><h3>Enquire</h3><p>Send the date and kind of shoot through the booking form.</p></li>
+    <li data-reveal="text"><h3>Talk</h3><p>We reply on WhatsApp to understand the day and share a quote.</p></li>
+    <li data-reveal="text"><h3>Shoot</h3><p>We arrive early, learn the space and photograph without rushing you.</p></li>
+    <li data-reveal="text"><h3>Receive</h3><p>You get an edited online gallery, with albums and prints if you want them.</p></li>
+  </ol>
+</section>
+
+<%- include("partials/footer") %>

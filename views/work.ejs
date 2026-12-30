@@ -1,0 +1,53 @@
+<%- include("partials/head") %>
+<%- include("partials/nav") %>
+
+<section class="page-head">
+  <h1 data-lines><span class="line"><span>Our <em>work</em></span></span></h1>
+  <p data-reveal="text">A selection from weddings, portrait sittings, editorial shoots and commercial assignments.</p>
+</section>
+
+<section class="section dark gallery-section">
+  <div class="filters" role="group" aria-label="Show a category" hidden>
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <% for (const category of site.categories) { %>
+      <button type="button" data-filter="<%= category.slug %>" aria-pressed="false"><%= category.name %></button>
+    <% } %>
+  </div>
+  <p class="visually-hidden" role="status" id="filter-status"></p>
+
+  <ul class="gallery">
+    <% for (const photo of photos) { %>
+      <li data-category="<%= photo.category %>">
+        <a class="frame" href="/images/<%= photo.file %>" data-reveal="image">
+          <%- include("partials/photo", { photo }) %>
+        </a>
+      </li>
+    <% } %>
+  </ul>
+</section>
+
+<section class="section">
+  <h2 data-reveal="text">What we offer</h2>
+  <div class="services">
+    <% for (const category of site.categories) { %>
+      <div data-reveal="text">
+        <h3><%= category.name %></h3>
+        <ul>
+          <% for (const service of category.services) { %><li><%= service %></li><% } %>
+        </ul>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<dialog class="viewer" aria-label="Photo viewer" data-lenis-prevent>
+  <button type="button" class="viewer-close">Close</button>
+  <button type="button" class="viewer-prev" aria-label="Previous photo">&#8592;</button>
+  <figure>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+    <figcaption aria-live="polite"></figcaption>
+  </figure>
+  <button type="button" class="viewer-next" aria-label="Next photo">&#8594;</button>
+</dialog>
+
+<%- include("partials/footer", { scripts: ["/js/gallery.js"] }) %>

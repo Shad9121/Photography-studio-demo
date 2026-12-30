@@ -1,0 +1,12 @@
+<header class="nav">
+  <a class="brand" href="/"><img src="/images/logo.svg" alt="" width="40" height="40"><%= site.name %></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <ul>
+      <% for (const page of pages) { %>
+        <li><a href="<%= page.path %>"<% if (page.path === current) { %> aria-current="page"<% } %>><%= page.label %></a></li>
+      <% } %>
+    </ul>
+  </nav>
+</header>
+<main id="main">

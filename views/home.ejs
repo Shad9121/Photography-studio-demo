@@ -1,0 +1,78 @@
+<%- include("partials/head") %>
+<%- include("partials/nav") %>
+
+<section class="hero">
+  <div class="hero-media" data-parallax>
+    <%- include("partials/photo", { photo: art.hero, eager: true }) %>
+  </div>
+  <div class="hero-copy">
+    <h1 data-lines>
+      <span class="line"><span>Where light</span></span>
+      <span class="line"><span><em>meets shadow</em></span></span>
+    </h1>
+    <p data-reveal="text">Cinematic photography for weddings, families, fashion and brands, made with patience and natural light.</p>
+    <p class="actions" data-reveal="text">
+      <a class="button button-solid" href="/contact">Book a session</a>
+      <a class="button" href="/work">View our work</a>
+    </p>
+  </div>
+</section>
+
+<section class="section statement">
+  <p class="statement-text" data-reveal="text">We photograph people the way they will want to remember themselves: unhurried, honest and beautifully lit.</p>
+  <figure class="frame statement-photo" data-reveal="image">
+    <%- include("partials/photo", { photo: art.statement }) %>
+  </figure>
+  <div class="statement-note" data-reveal="text">
+    <p>Every session begins with a conversation. We learn who you are, what matters on the day and what you never want to miss. Then we stay out of the way long enough for it to happen.</p>
+    <a class="link" href="/about">About the studio</a>
+  </div>
+</section>
+
+<section class="section dark">
+  <h2 data-reveal="text">What we photograph</h2>
+  <ul class="panels">
+    <% for (const category of site.categories) { %>
+      <li>
+        <a class="panel" href="/work?category=<%= category.slug %>">
+          <span class="frame" data-reveal="image">
+            <%- include("partials/photo", { photo: art.covers[category.slug] }) %>
+          </span>
+          <span class="panel-copy">
+            <span class="panel-name"><%= category.name %></span>
+            <span class="panel-line"><%= category.line %></span>
+          </span>
+        </a>
+      </li>
+    <% } %>
+  </ul>
+</section>
+
+<section class="strip">
+  <div class="strip-head">
+    <h2 data-reveal="text">Selected frames</h2>
+    <a class="link" href="/work">See all work</a>
+  </div>
+  <ul class="strip-track">
+    <% for (const photo of photos.filter((item) => item.featured)) { %>
+      <li class="<%= photo.height > photo.width ? "tall" : "wide" %>">
+        <figure class="frame" data-reveal="image">
+          <%- include("partials/photo", { photo }) %>
+        </figure>
+      </li>
+    <% } %>
+  </ul>
+</section>
+
+<section class="invite">
+  <div class="invite-media" data-parallax>
+    <%- include("partials/photo", { photo: art.invite }) %>
+  </div>
+  <div class="invite-copy">
+    <h2 data-reveal="text">Tell us about your day</h2>
+    <p data-reveal="text">Share the date and the kind of shoot. We will reply on WhatsApp.</p>
+    <p data-reveal="text"><a class="button button-solid" href="/contact">Book a session</a></p>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

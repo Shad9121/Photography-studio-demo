@@ -1,0 +1,27 @@
+</main>
+<footer class="footer">
+  <p class="footer-line">Some days are worth keeping.</p>
+  <a class="button" href="/contact">Book a session</a>
+  <div class="footer-grid">
+    <p class="brand"><img src="/images/logo.svg" alt="" width="40" height="40"><%= site.name %></p>
+    <ul>
+      <% for (const page of pages) { %>
+        <li><a href="<%= page.path %>"><%= page.label %></a></li>
+      <% } %>
+    </ul>
+    <p>
+      <% for (const line of site.address) { %><%= line %><br><% } %>
+      <%= site.hours %>
+    </p>
+  </div>
+  <p class="footer-small">&copy; <%= new Date().getFullYear() %> <%= site.name %></p>
+</footer>
+<script src="/vendor/gsap/gsap.min.js" defer></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="/vendor/lenis/lenis.min.js" defer></script>
+<script src="/js/motion.js" defer></script>
+<% for (const file of (typeof scripts === "undefined" ? [] : scripts)) { %>
+<script src="<%= file %>" defer></script>
+<% } %>
+</body>
+</html>

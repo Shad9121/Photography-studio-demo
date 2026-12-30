@@ -1,0 +1,98 @@
+<%- include("partials/head") %>
+<%- include("partials/nav") %>
+
+<section class="page-head">
+  <h1 data-lines><span class="line"><span>Contact <em>&amp; booking</em></span></span></h1>
+  <p data-reveal="text">Tell us the date and what you have in mind. Your request opens in WhatsApp, ready to send.</p>
+</section>
+
+<section class="contact">
+  <div class="contact-form">
+    <h2>Book a session</h2>
+    <noscript>
+      <p class="notice">The booking form needs JavaScript. Please contact us using the details on this page.</p>
+      <style>.booking-form { display: none; }</style>
+    </noscript>
+    <form class="booking-form" novalidate data-number="<%= site.whatsapp %>" data-studio="<%= site.name %>">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" aria-required="true" aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" aria-required="true" aria-describedby="phone-error">
+        <p class="error" id="phone-error"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email <span>(optional)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+        <p class="error" id="email-error"></p>
+      </div>
+      <div class="field">
+        <label for="shootType">Kind of shoot</label>
+        <select id="shootType" name="shootType" aria-required="true" aria-describedby="shootType-error">
+          <option value="">Choose one</option>
+          <% for (const category of site.categories) { %>
+            <option value="<%= category.name %>"><%= category.name %></option>
+          <% } %>
+          <% for (const type of site.extraShootTypes) { %>
+            <option value="<%= type %>"><%= type %></option>
+          <% } %>
+        </select>
+        <p class="error" id="shootType-error"></p>
+      </div>
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date" aria-required="true" aria-describedby="date-error">
+        <p class="error" id="date-error"></p>
+      </div>
+      <div class="field">
+        <label for="location">Location <span>(optional)</span></label>
+        <input id="location" name="location">
+      </div>
+      <div class="field field-wide">
+        <label for="message">Anything else <span>(optional)</span></label>
+        <textarea id="message" name="message" rows="4" maxlength="1000"></textarea>
+      </div>
+      <div class="field-wide">
+        <button class="button button-solid" type="submit">Send on WhatsApp</button>
+        <p class="form-status" role="status"></p>
+      </div>
+    </form>
+  </div>
+
+  <aside class="contact-details">
+    <%- include("partials/lockup") %>
+    <h2>Visit or write</h2>
+    <address>
+      <% for (const line of site.address) { %><%= line %><br><% } %>
+    </address>
+    <p><%= site.hours %></p>
+    <% if (site.phone) { %><p><a class="link" href="tel:<%= site.phone.replace(/\s/g, "") %>"><%= site.phone %></a></p><% } %>
+    <% if (site.email) { %><p><a class="link" href="mailto:<%= site.email %>"><%= site.email %></a></p><% } %>
+    <% if (whatsappUrl) { %><p><a class="button" href="<%= whatsappUrl %>" target="_blank" rel="noopener">Chat on WhatsApp</a></p><% } %>
+  </aside>
+</section>
+
+<section class="section faq">
+  <h2 data-reveal="text">Before you book</h2>
+  <details>
+    <summary>How early should I book?</summary>
+    <p>Wedding dates fill first, so write as soon as yours is set. For other shoots, send your preferred date and we will confirm it.</p>
+  </details>
+  <details>
+    <summary>Do you travel?</summary>
+    <p>Tell us where it is. We will confirm travel and any costs with your quote.</p>
+  </details>
+  <details>
+    <summary>When will we receive the photographs?</summary>
+    <p>We agree a delivery date with you before the shoot.</p>
+  </details>
+  <details>
+    <summary>What should we wear?</summary>
+    <p>Clothes you feel like yourself in. Solid, quiet colours photograph beautifully, and we are happy to advise.</p>
+  </details>
+</section>
+
+<%- include("partials/footer", { scripts: ["/js/booking-message.js", "/js/booking.js"] }) %>
